@@ -1,0 +1,25 @@
+server:
+  port: 8080
+http:
+  client:
+    connect-timeout: 2000
+    read-timeout: 3000
+    write-timeout: 3000
+    max-total-connections: 200
+    max-connections-per-route: 50
+    retry-times: 3
+    retry-interval-ms: 1000
+    load-balance-strategy: ROUND_ROBIN  # ROUND_ROBIN, RANDOM, WEIGHTED_ROUND_ROBIN
+    endpoints:
+      - host: localhost
+        port: 8090
+        protocol: http
+        weight: 1
+      - host: localhost
+        port: 8091
+        protocol: http
+        weight: 1
+#      - host: localhost
+#        port: 8083
+#        protocol: http
+#        weight: 1
